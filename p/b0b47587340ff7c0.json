@@ -18,8 +18,10 @@
   },
   {
    "intervall": 12,
-   "neste": "2026-11-21",
-   "type": "Inspeksjon og vedlikehald etter reparasjon (VL-VP-001)"
+   "neste": "2027-01-31",
+   "sist": "2026-11-21",
+   "type": "Inspeksjon og vedlikehald etter reparasjon (VL-VP-001)",
+   "utfortAv": "Eigen kontroll Ingvald Miljeteig"
   },
   {
    "intervall": 72,
