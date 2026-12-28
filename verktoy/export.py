@@ -26,6 +26,7 @@ def public(d):
         "produsent": d.get("produsent", ""),
         "serienr": d.get("serienr", ""),
         "internnr": d.get("internnr", ""),
+        **({"antal": d["antal"]} if (d.get("antal") or 1) > 1 else {}),
         "ute": d.get("tilstand") in UTE,
         "kontrollar": [
             {k: c.get(k) for k in ("type", "intervall", "sist", "neste", "utfortAv", "ref") if c.get(k) not in (None, "")}
