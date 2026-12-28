@@ -6,7 +6,8 @@ Skriv "Ingen endringar" og avsluttar utan å røre filer viss alt er likt.
 """
 import json, sys, os, glob
 
-UTE = {"Meldt feil", "Til reparasjon", "Kassert"}
+LAGRA = "Lagra – krev kontroll før bruk"
+UTE = {"Meldt feil", "Til reparasjon", "Kassert", LAGRA}
 
 def load(path):
     raw = open(path, encoding="utf-8").read().strip()
@@ -28,6 +29,7 @@ def public(d):
         "internnr": d.get("internnr", ""),
         **({"antal": d["antal"]} if (d.get("antal") or 1) > 1 else {}),
         "ute": d.get("tilstand") in UTE,
+        **({"lagra": True} if d.get("tilstand") == LAGRA else {}),
         "kontrollar": [
             {k: c.get(k) for k in ("type", "intervall", "sist", "neste", "utfortAv", "ref") if c.get(k) not in (None, "")}
             for c in d.get("kontrollar", [])

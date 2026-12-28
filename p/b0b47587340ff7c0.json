@@ -29,8 +29,9 @@
    "type": "Dielektrisk vedlikehaldstest"
   }
  ],
+ "lagra": true,
  "navn": "Betjeningsstang Maxeta P120-MSFBR-420 (420 kV)",
  "produsent": "Maxeta AS – P120-MSFBR-420",
  "serienr": "623027-4",
- "ute": false
+ "ute": true
 }

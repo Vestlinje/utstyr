@@ -37,7 +37,7 @@ main{max-width:760px;margin:-42px auto 0;padding:0 14px 40px;position:relative;z
 .verdict span{font-size:15px;color:var(--ink)}
 .verdict span b{display:inline;font:700 26px var(--display);letter-spacing:0;color:var(--ink);text-transform:none}
 .s-ok{--c:var(--ok);--bg-c:var(--ok-bg)}.s-snart{--c:var(--amber);--bg-c:var(--amber-bg)}
-.s-forfalt,.s-ute{--c:var(--red);--bg-c:var(--red-bg)}.s-ukjend{--c:var(--grey);--bg-c:var(--grey-bg)}
+.s-forfalt,.s-ute,.s-lagra{--c:var(--red);--bg-c:var(--red-bg)}.s-ukjend{--c:var(--grey);--bg-c:var(--grey-bg)}
 .body{padding:18px;display:grid;gap:20px}
 .pimg{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);display:flex;justify-content:center;padding:14px}
 .pimg img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;object-fit:contain}
@@ -81,17 +81,18 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const daysTo=s=>{const d=parse(s);return d?Math.round((d-today())/864e5):null};
 function cs(k){const d=daysTo(k.neste);if(d==null)return"ukjend";if(d<0)return"forfalt";if(d<=VARSEL)return"snart";return"ok"}
 function status(it){
+  if(it.lagra)return"lagra";
   if(it.ute)return"ute";
   const s=(it.kontrollar||[]).map(cs);
   if(s.includes("forfalt"))return"forfalt";if(s.includes("snart"))return"snart";if(s.includes("ok"))return"ok";return"ukjend";
 }
-const LBL={ok:"Godkjent",snart:"Godkjent – kontroll snart",forfalt:"Kontroll forfalt",ute:"Ikkje i bruk",ukjend:"Ingen kontrollfrist"};
-const IC={ok:"✓",snart:"!",forfalt:"✕",ute:"✕",ukjend:"–"};
+const LBL={ok:"Godkjent",snart:"Godkjent – kontroll snart",forfalt:"Kontroll forfalt",ute:"Ikkje i bruk",lagra:"Ikkje godkjent for bruk",ukjend:"Ingen kontrollfrist"};
+const IC={ok:"✓",snart:"!",forfalt:"✕",ute:"✕",lagra:"✕",ukjend:"–"};
 function minNeste(it){return(it.kontrollar||[]).map(k=>k.neste).filter(Boolean).sort()[0]}
 
 function renderItem(it){
   const s=status(it),n=minNeste(it);
-  const line=s==="ok"||s==="snart"?`Gyldig til <b>${fmt(n)}</b>`:s==="forfalt"?`Kontrollen gjekk ut ${fmt(n)}. Skal ikkje brukast før ny kontroll.`:s==="ute"?`Utstyret er teke ut av bruk.`:`Utstyret har ingen registrert kontrollfrist.`;
+  const line=s==="ok"||s==="snart"?`Gyldig til <b>${fmt(n)}</b>`:s==="forfalt"?`Kontrollen gjekk ut ${fmt(n)}. Skal ikkje brukast før ny kontroll.`:s==="lagra"?`Utstyret er på lagring og skal ikkje brukast før ny kontroll er gjord.`:s==="ute"?`Utstyret er teke ut av bruk.`:`Utstyret har ingen registrert kontrollfrist.`;
   const kv=[["Type",it.kategori],["Antal",it.antal>1?it.antal+" stk":""],["Produsent / modell",it.produsent],[it.antal>1?"Partimerking":"Serienummer",it.serienr],["VL-nr.",it.internnr],["Eigar","Vest Linje AS"]].filter(x=>x[1]);
   document.title=it.navn+" – Vest Linje AS";
   $main(`<div class="card">
