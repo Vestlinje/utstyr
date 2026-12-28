@@ -1,0 +1,28 @@
+{
+ "dokument": [
+  {
+   "namn": "Sertifikat og samsvarserklæring – WCL-2026-19246",
+   "url": "p/d/5a9824c0500df942.pdf"
+  },
+  {
+   "namn": "Bruksanvisning – Fiberstropper og rundsling (WCL-R-MA004)",
+   "url": "p/d/Bruksanvisning-WCL-Fiberstropper.pdf"
+  }
+ ],
+ "internnr": "VL-53",
+ "kategori": "Løfteutstyr",
+ "kontrollar": [
+  {
+   "intervall": 12,
+   "neste": "2027-12-21",
+   "ref": "Sertifikat WCL-2026-19246",
+   "sist": "2026-12-21",
+   "type": "Sakkyndig kontroll",
+   "utfortAv": "Westcon Løfteteknikk AS"
+  }
+ ],
+ "navn": "Rundsling 2 t – 6,0 m (grøn)",
+ "produsent": "Westcon Løfteteknikk – polyester, EN 1492-2",
+ "serienr": "26314913",
+ "ute": false
+}

@@ -1,0 +1,28 @@
+{
+ "dokument": [
+  {
+   "namn": "Sertifikat og samsvarserklæring – WCL-2026-19251",
+   "url": "p/d/82952e2b10b4c568.pdf"
+  },
+  {
+   "namn": "Bruksanvisning – Sjakkel (WCL-R-MA012)",
+   "url": "p/d/Bruksanvisning-WCL-Sjakkel.pdf"
+  }
+ ],
+ "internnr": "VL-104",
+ "kategori": "Løfteutstyr",
+ "kontrollar": [
+  {
+   "intervall": 12,
+   "neste": "2027-12-21",
+   "ref": "Sertifikat WCL-2026-19251",
+   "sist": "2026-12-21",
+   "type": "Sakkyndig kontroll",
+   "utfortAv": "Westcon Løfteteknikk AS"
+  }
+ ],
+ "navn": "Sjakkel Green Pin 8,5 t – mutterbolt",
+ "produsent": "Van Beest Green Pin G-4163, EN 13889",
+ "serienr": "CL6/CZ",
+ "ute": false
+}

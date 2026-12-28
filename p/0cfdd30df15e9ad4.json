@@ -1,0 +1,28 @@
+{
+ "dokument": [
+  {
+   "namn": "Sertifikat og samsvarserklæring – WCL-2026-19341",
+   "url": "p/d/dfab7a93d264daa5.pdf"
+  },
+  {
+   "namn": "Bruksanvisning – Kito L5 LB jekketalje",
+   "url": "p/d/Bruksanvisning-Kito-L5-LB.pdf"
+  }
+ ],
+ "internnr": "VL-38",
+ "kategori": "Løfteutstyr",
+ "kontrollar": [
+  {
+   "intervall": 12,
+   "neste": "2027-12-22",
+   "ref": "Sertifikat WCL-2026-19341",
+   "sist": "2026-12-22",
+   "type": "Sakkyndig kontroll",
+   "utfortAv": "Westcon Løfteteknikk AS"
+  }
+ ],
+ "navn": "Jekketalje Kito L5 – 0,8 t, 1,5 m løftehøgd",
+ "produsent": "Kito LB008 L5",
+ "serienr": "1631296-000059",
+ "ute": false
+}
