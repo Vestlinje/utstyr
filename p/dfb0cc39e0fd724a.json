@@ -21,8 +21,9 @@
    "type": "Service"
   }
  ],
+ "lagra": true,
  "navn": "Kombivinsj Sahlins 2103-1011 på henger",
  "produsent": "Sahlins",
  "serienr": "816",
- "ute": false
+ "ute": true
 }
